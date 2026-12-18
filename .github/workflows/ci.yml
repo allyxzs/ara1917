@@ -1,0 +1,15 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests, demo and chart
+        run: |
+          node --test tests/*.test.ts
+          chmod +x bin/ara1917
+          ./bin/ara1917 demo
+          ./bin/ara1917 grill exemplo/grelha.json
+          ./bin/ara1917 grafico /tmp/ara1917-grafico.svg
+          diff assets/grafico.svg /tmp/ara1917-grafico.svg
